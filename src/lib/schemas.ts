@@ -5,13 +5,17 @@ export function getOrganizationSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
-    "@id": "https://avvalley.com",
+    "@id": "https://www.avvalley.com",
     "name": "AvValley",
-    "image": "https://avvalley.com/images/AVValley-Logo.png",
+    "image": "https://www.avvalley.com/images/AVValley-Logo.png",
     "description": "Professional outdoor stage and AV rentals for events, churches, festivals, conferences, and production companies in Arizona.",
-    "url": "https://avvalley.com",
+    "url": "https://www.avvalley.com",
     "telephone": "480-567-4215",
     "email": "info@avvalley.com",
+    "sameAs": [
+      "https://www.facebook.com/profile.php?id=61572576460630"
+    ],
+    "hasMap": "https://www.google.com/maps/place/?q=place_id:ChIJe4535MIJK4cRqcadwb3UUxw",
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Phoenix",
@@ -49,6 +53,14 @@ export function getOrganizationSchema() {
       },
       {
         "@type": "City",
+        "name": "Peoria"
+      },
+      {
+        "@type": "City",
+        "name": "Glendale"
+      },
+      {
+        "@type": "City",
         "name": "Litchfield Park"
       }
     ],
@@ -58,38 +70,51 @@ export function getOrganizationSchema() {
       "Projector Rental",
       "LED Wall Rental",
       "Silent Disco Rental",
+      "Projection Mapping",
+      "Outdoor Movie Rental",
+      "Event AV Packages",
       "Event Equipment Rental"
     ],
     "makesOffer": [
       {
         "@type": "Service",
+        "name": "LED Wall Rental",
+        "url": "https://www.avvalley.com/#led-walls"
+      },
+      {
+        "@type": "Service",
+        "name": "Event AV Packages",
+        "url": "https://www.avvalley.com/#av-packages"
+      },
+      {
+        "@type": "Service",
         "name": "Mobile Stage Rental",
-        "url": "https://avvalley.com/mobile-stage-rental"
+        "url": "https://www.avvalley.com/mobile-stage-rental"
       },
       {
         "@type": "Service",
         "name": "Projector Rental",
-        "url": "https://avvalley.com/rent-projector"
+        "url": "https://www.avvalley.com/rent-projector"
       },
       {
         "@type": "Service",
         "name": "Projector Purchase",
-        "url": "https://avvalley.com/purchase-projector"
+        "url": "https://www.avvalley.com/purchase-projector"
       },
       {
         "@type": "Service",
         "name": "Projection Mapping",
-        "url": "https://avvalley.com/projection-mapping"
+        "url": "https://www.avvalley.com/projection-mapping"
       },
       {
         "@type": "Service",
         "name": "Silent Disco Rental",
-        "url": "https://avvalley.com/silent-disco-rentals"
+        "url": "https://www.avvalley.com/silent-disco-rentals"
       },
       {
         "@type": "Service",
         "name": "Outdoor Movie Rental",
-        "url": "https://avvalley.com/outdoor-movie-rentals"
+        "url": "https://www.avvalley.com/outdoor-movie-rentals"
       }
     ]
   };
@@ -101,11 +126,11 @@ export function getMobileStageRentalSchema() {
     "@type": "Service",
     "name": "Mobile Stage Rental",
     "description": "Professional 22' × 20' mobile outdoor stage rental for concerts, festivals, churches, corporate events, and community gatherings in Phoenix, Mesa, and San Tan Valley, Arizona.",
-    "url": "https://avvalley.com/mobile-stage-rental",
+    "url": "https://www.avvalley.com/mobile-stage-rental",
     "image": "https://media.avvalley.com/media/stage-banner.jpg",
     "provider": {
       "@type": "LocalBusiness",
-      "@id": "https://avvalley.com",
+      "@id": "https://www.avvalley.com",
       "name": "AvValley",
       "telephone": "480-567-4215",
       "email": "info@avvalley.com"
@@ -192,32 +217,32 @@ export function getMobileStageRentalSchema() {
       {
         "@type": "Service",
         "name": "Outdoor Concert Stage Rental",
-        "url": "https://avvalley.com/mobile-stage-rental#concert"
+        "url": "https://www.avvalley.com/mobile-stage-rental#concert"
       },
       {
         "@type": "Service",
         "name": "Church Outdoor Stage Rental",
-        "url": "https://avvalley.com/mobile-stage-rental#church"
+        "url": "https://www.avvalley.com/mobile-stage-rental#church"
       },
       {
         "@type": "Service",
         "name": "Corporate Event Stage Rental",
-        "url": "https://avvalley.com/mobile-stage-rental#corporate"
+        "url": "https://www.avvalley.com/mobile-stage-rental#corporate"
       },
       {
         "@type": "Service",
         "name": "Wedding Ceremony Stage Rental",
-        "url": "https://avvalley.com/mobile-stage-rental#wedding"
+        "url": "https://www.avvalley.com/mobile-stage-rental#wedding"
       },
       {
         "@type": "Service",
         "name": "Nonprofit & Community Event Stage",
-        "url": "https://avvalley.com/mobile-stage-rental#nonprofit"
+        "url": "https://www.avvalley.com/mobile-stage-rental#nonprofit"
       },
       {
         "@type": "Service",
         "name": "B2B Stage Rental for AV Companies",
-        "url": "https://avvalley.com/mobile-stage-rental#b2b"
+        "url": "https://www.avvalley.com/mobile-stage-rental#b2b"
       }
     ]
   };
@@ -229,10 +254,10 @@ export function getProjectorRentalSchema() {
     "@type": "Service",
     "name": "Projector Rental",
     "description": "Professional Christie and Barco projector rentals for outdoor events, churches, conferences, and production companies in Arizona.",
-    "url": "https://avvalley.com/rent-projector",
+    "url": "https://www.avvalley.com/rent-projector",
     "provider": {
       "@type": "LocalBusiness",
-      "@id": "https://avvalley.com"
+      "@id": "https://www.avvalley.com"
     },
     "serviceType": "Equipment Rental",
     "areaServed": {
@@ -254,10 +279,10 @@ export function getProjectorPurchaseSchema() {
     "@type": "Service",
     "name": "Projector Purchase",
     "description": "Buy Christie and Barco professional projectors for outdoor events, churches, venues, and production companies.",
-    "url": "https://avvalley.com/purchase-projector",
+    "url": "https://www.avvalley.com/purchase-projector",
     "provider": {
       "@type": "LocalBusiness",
-      "@id": "https://avvalley.com"
+      "@id": "https://www.avvalley.com"
     },
     "serviceType": "Equipment Sales",
     "areaServed": {
@@ -297,10 +322,10 @@ export function getProjectionMappingSchema() {
     "@type": "Service",
     "name": "Projection Mapping Services",
     "description": "Professional projection mapping services for events, installations, and architectural projection in Arizona.",
-    "url": "https://avvalley.com/projection-mapping",
+    "url": "https://www.avvalley.com/projection-mapping",
     "provider": {
       "@type": "LocalBusiness",
-      "@id": "https://avvalley.com"
+      "@id": "https://www.avvalley.com"
     },
     "serviceType": "Audio Visual Service",
     "areaServed": {
@@ -317,10 +342,10 @@ export function getSilentDiscoRentalSchema() {
     "@type": "Service",
     "name": "Silent Disco Rental",
     "description": "Wireless silent disco headphone rentals for parties, weddings, schools, churches, festivals, corporate events, and outdoor experiences in Arizona.",
-    "url": "https://avvalley.com/silent-disco-rentals",
+    "url": "https://www.avvalley.com/silent-disco-rentals",
     "provider": {
       "@type": "LocalBusiness",
-      "@id": "https://avvalley.com"
+      "@id": "https://www.avvalley.com"
     },
     "serviceType": "Equipment Rental",
     "areaServed": {
@@ -344,10 +369,10 @@ export function getOutdoorMovieRentalSchema() {
     "@type": "Service",
     "name": "Outdoor Movie Screen Rental",
     "description": "Professional air screen and projection rentals for outdoor movie nights, backyard events, and community gatherings in Arizona.",
-    "url": "https://avvalley.com/outdoor-movie-rentals",
+    "url": "https://www.avvalley.com/outdoor-movie-rentals",
     "provider": {
       "@type": "LocalBusiness",
-      "@id": "https://avvalley.com"
+      "@id": "https://www.avvalley.com"
     },
     "serviceType": "Equipment Rental",
     "areaServed": {
@@ -377,11 +402,11 @@ export function getHomepageSchema() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "AvValley",
-    "url": "https://avvalley.com",
+    "url": "https://www.avvalley.com",
     "description": "Professional outdoor stage and AV rentals for events, churches, festivals, conferences, and production companies.",
     "publisher": {
       "@type": "LocalBusiness",
-      "@id": "https://avvalley.com",
+      "@id": "https://www.avvalley.com",
       "name": "AvValley"
     }
   };

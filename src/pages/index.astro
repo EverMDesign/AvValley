@@ -36,7 +36,7 @@ const faqItems = [
   },
   {
     question: "What areas do you serve?",
-    answer: "We primarily serve Phoenix, Mesa, Tempe, Chandler, Gilbert, Scottsdale, San Tan Valley, Litchfield Park, and all surrounding Arizona communities. We specialize in outdoor event rentals throughout Maricopa County and can accommodate events across Arizona for multi-day productions."
+    answer: "We primarily serve Phoenix, Mesa, Tempe, Chandler, Gilbert, Scottsdale, San Tan Valley, Peoria, Glendale, Litchfield Park, and all surrounding Arizona communities. We specialize in outdoor event rentals throughout Maricopa County and can accommodate events across Arizona for multi-day productions."
   },
   {
     question: "How far in advance should I reserve the stage?",
@@ -52,7 +52,7 @@ const faqSchema = getFAQSchema(faqItems);
 ---
 
 <BaseLayout
-  title="Outdoor Stage & AV Rentals in Phoenix, Mesa & San Tan Valley | AvValley"
+  title="Audiovisual Equipment & Stage Rental in Phoenix, AZ | AvValley"
   canonical="https://www.avvalley.com/"
 >
   <main class="flex-grow" style="margin-top: 80px;">
@@ -70,12 +70,12 @@ const faqSchema = getFAQSchema(faqItems);
 
       <div class="relative z-10 max-w-container mx-auto px-6 text-center mt-12 mb-24">
         <div class="animate-fade-in-up">
-          <p class="text-brand-blue font-heading font-bold tracking-[0.2em] text-sm md:text-base mb-4">OUTDOOR STAGE & AV RENTALS</p>
-          <h1 class="font-heading font-bold text-5xl md:text-7xl lg:text-8xl leading-[1.1] uppercase mb-6 text-white text-balance drop-shadow-lg">
-            Bring The Venue<br/>To Your Location.
+          <p class="text-brand-blue font-heading font-bold tracking-[0.2em] text-sm md:text-base mb-4">BRING THE VENUE TO YOUR LOCATION</p>
+          <h1 class="font-heading font-bold text-3xl md:text-5xl lg:text-6xl leading-[1.1] uppercase mb-6 text-white text-balance drop-shadow-lg">
+            Audiovisual Equipment Rental in Phoenix, Mesa & San Tan Valley
           </h1>
           <p class="text-brand-muted text-lg md:text-xl max-w-3xl mx-auto mb-10 text-balance leading-relaxed">
-            Host professional outdoor events in Phoenix, Scottsdale, Mesa, and throughout Arizona with stage rentals, sound systems, LED walls, and event-ready AV support—all coordinated through one experienced provider.
+            Outdoor stage and AV rentals for professional events in Phoenix, Scottsdale, Mesa, and throughout Arizona, with sound systems, LED walls, and event-ready AV support—all coordinated through one experienced provider.
           </p>
           <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
             <a href="#quote" class="w-full sm:w-auto bg-brand-blue hover:bg-brand-hover text-white px-8 py-4 rounded font-heading font-bold uppercase tracking-wider transition-all shadow-[0_0_20px_rgba(22,154,220,0.4)] hover:shadow-[0_0_30px_rgba(26,175,232,0.6)] hover:-translate-y-1">
@@ -98,6 +98,8 @@ const faqSchema = getFAQSchema(faqItems);
               <span class="inline-block bg-brand-blue/20 border border-brand-blue text-brand-blue px-3 py-1.5 rounded-full text-xs font-semibold tracking-wide hover:bg-brand-blue/30 transition-colors">Gilbert</span>
               <span class="inline-block bg-brand-blue/20 border border-brand-blue text-brand-blue px-3 py-1.5 rounded-full text-xs font-semibold tracking-wide hover:bg-brand-blue/30 transition-colors">Scottsdale</span>
               <span class="inline-block bg-brand-blue/20 border border-brand-blue text-brand-blue px-3 py-1.5 rounded-full text-xs font-semibold tracking-wide hover:bg-brand-blue/30 transition-colors">San Tan Valley</span>
+              <span class="inline-block bg-brand-blue/20 border border-brand-blue text-brand-blue px-3 py-1.5 rounded-full text-xs font-semibold tracking-wide hover:bg-brand-blue/30 transition-colors">Peoria</span>
+              <span class="inline-block bg-brand-blue/20 border border-brand-blue text-brand-blue px-3 py-1.5 rounded-full text-xs font-semibold tracking-wide hover:bg-brand-blue/30 transition-colors">Glendale</span>
               <span class="inline-block bg-brand-blue/20 border border-brand-blue text-brand-blue px-3 py-1.5 rounded-full text-xs font-semibold tracking-wide hover:bg-brand-blue/30 transition-colors">Litchfield Park</span>
             </div>
           </div>
@@ -205,49 +207,76 @@ const faqSchema = getFAQSchema(faqItems);
     <section id="av-packages" class="py-24 bg-brand-grey">
       <div class="max-w-container mx-auto px-6">
         <div class="text-center max-w-3xl mx-auto mb-16 reveal">
-          <h2 class="font-heading font-bold text-4xl md:text-5xl uppercase text-brand-bg mb-4">Everything Your Event Needs</h2>
+          <h2 class="font-heading font-bold text-4xl md:text-5xl uppercase text-brand-bg mb-4">Event AV Packages & Rental Services</h2>
           <p class="text-brand-dark text-lg">
             Choose the stage by itself or combine it with professional sound, lighting, screens, microphones, and event-production support.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <!-- Package 1: Stage and Sound -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           <a href="/mobile-stage-rental" class="relative h-[400px] rounded-xl overflow-hidden group border border-brand-border reveal card-gradient cursor-pointer block hover:no-underline">
-            <img src="https://media.avvalley.com/media/stage-banner.jpg" alt="Professional mobile stage and sound system for outdoor events in Arizona" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-            <div class="absolute inset-0 z-20 flex flex-col justify-end p-8">
-              <h3 class="font-heading font-bold text-2xl text-white mb-2 group-hover:text-brand-blue transition-colors">Mobile Stage Rental</h3>
-              <p class="text-brand-muted mb-4 line-clamp-2">Professional 22' × 20' mobile stage with sound, lighting, and equipment packages for outdoor events.</p>
+            <img src="https://media.avvalley.com/media/stage-banner.jpg" alt="Professional mobile stage and sound system for outdoor events in Arizona" loading="lazy" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            <div class="absolute inset-0 z-20 flex flex-col justify-end p-6">
+              <h3 class="font-heading font-bold text-xl text-white mb-2 group-hover:text-brand-blue transition-colors">Mobile Stage Rental</h3>
+              <p class="text-brand-muted text-sm line-clamp-3">22' × 20' stage with sound and lighting options for outdoor events.</p>
             </div>
           </a>
 
-          <!-- Package 2: LED Walls -->
-          <a href="/projection-mapping" id="led-walls" class="relative h-[400px] rounded-xl overflow-hidden group border border-brand-border reveal card-gradient cursor-pointer block hover:no-underline" style="transition-delay: 100ms;">
-            <img src="https://media.avvalley.com/media/Avalley-projection-mapping-concert.webp" alt="Dynamic LED wall and projection mapping display at concert event" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-            <div class="absolute inset-0 z-20 flex flex-col justify-end p-8">
-              <h3 class="font-heading font-bold text-2xl text-white mb-2 group-hover:text-brand-blue transition-colors">Projection Mapping & LED Walls</h3>
-              <p class="text-brand-muted mb-4 line-clamp-2">Professional projection mapping and LED displays for dynamic visuals, presentations, branding, and immersive event experiences.</p>
+          <a href="#quote" id="led-walls" class="relative h-[400px] rounded-xl overflow-hidden group border border-brand-border reveal card-gradient cursor-pointer block hover:no-underline" style="transition-delay: 100ms;">
+            <img src="https://media.avvalley.com/media/IMG_2218.jpg" alt="Concert stage production setup for an outdoor event" loading="lazy" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            <div class="absolute inset-0 z-20 flex flex-col justify-end p-6">
+              <h3 class="font-heading font-bold text-xl text-white mb-2 group-hover:text-brand-blue transition-colors">LED Wall Rental</h3>
+              <p class="text-brand-muted text-sm line-clamp-3">Large LED video walls for stages, camps, and outdoor events.</p>
             </div>
           </a>
 
-          <!-- Package 3: Outdoor Movies -->
+          <a href="#quote" class="relative h-[400px] rounded-xl overflow-hidden group border border-brand-border reveal card-gradient cursor-pointer block hover:no-underline" style="transition-delay: 200ms;">
+            <img src="https://media.avvalley.com/media/avValley-stage.jpg" alt="Outdoor concert stage with professional sound and lighting" loading="lazy" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            <div class="absolute inset-0 z-20 flex flex-col justify-end p-6">
+              <h3 class="font-heading font-bold text-xl text-white mb-2 group-hover:text-brand-blue transition-colors">Custom Event AV Packages</h3>
+              <p class="text-brand-muted text-sm line-clamp-3">Sound, lighting, and video packages matched to your venue and audience size.</p>
+            </div>
+          </a>
+
+          <a href="/rent-projector" class="relative h-[400px] rounded-xl overflow-hidden group border border-brand-border reveal card-gradient cursor-pointer block hover:no-underline" style="transition-delay: 300ms;">
+            <img src="https://media.avvalley.com/media/Christie%20HD14K-M%2012,500%20Lumen.webp" alt="Christie HD14K-M projector available for rental" loading="lazy" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            <div class="absolute inset-0 z-20 flex flex-col justify-end p-6">
+              <h3 class="font-heading font-bold text-xl text-white mb-2 group-hover:text-brand-blue transition-colors">Projector Rental</h3>
+              <p class="text-brand-muted text-sm line-clamp-3">High-brightness projectors for conferences, churches, large venues, and live events.</p>
+            </div>
+          </a>
+
+          <a href="/purchase-projector" class="relative h-[400px] rounded-xl overflow-hidden group border border-brand-border reveal card-gradient cursor-pointer block hover:no-underline">
+            <img src="https://media.avvalley.com/media/Barco%20HDX-W20%20FLEX%20WUXGA%20DLP.webp" alt="Barco HDX-W20 FLEX professional projector for sale" loading="lazy" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            <div class="absolute inset-0 z-20 flex flex-col justify-end p-6">
+              <h3 class="font-heading font-bold text-xl text-white mb-2 group-hover:text-brand-blue transition-colors">Projector Sales</h3>
+              <p class="text-brand-muted text-sm line-clamp-3">Professional projectors for outdoor events, churches, and corporate venues.</p>
+            </div>
+          </a>
+
+          <a href="/projection-mapping" class="relative h-[400px] rounded-xl overflow-hidden group border border-brand-border reveal card-gradient cursor-pointer block hover:no-underline" style="transition-delay: 100ms;">
+            <img src="https://media.avvalley.com/media/Avalley-projection-mapping-concert.webp" alt="Projection mapping display at a concert event" loading="lazy" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            <div class="absolute inset-0 z-20 flex flex-col justify-end p-6">
+              <h3 class="font-heading font-bold text-xl text-white mb-2 group-hover:text-brand-blue transition-colors">Projection Mapping</h3>
+              <p class="text-brand-muted text-sm line-clamp-3">Immersive visuals projected onto buildings, stages, walls, and branded displays.</p>
+            </div>
+          </a>
+
           <a href="/outdoor-movie-rentals" id="outdoor-movies" class="relative h-[400px] rounded-xl overflow-hidden group border border-brand-border reveal card-gradient cursor-pointer block hover:no-underline" style="transition-delay: 200ms;">
-            <img src="https://media.avvalley.com/media/POOL-PARTY.jpg" alt="Outdoor movie screen projection for backyard event entertainment" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-            <div class="absolute inset-0 z-20 flex flex-col justify-end p-8">
-              <h3 class="font-heading font-bold text-2xl text-white mb-2 group-hover:text-brand-blue transition-colors">Air Screen Movie Packages</h3>
-              <p class="text-brand-muted mb-4 line-clamp-2">Professional air screens and projection for outdoor movie nights, backyard events, and community gatherings.</p>
+            <img src="https://media.avvalley.com/media/POOL-PARTY.jpg" alt="Outdoor movie screen projection for backyard event entertainment" loading="lazy" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            <div class="absolute inset-0 z-20 flex flex-col justify-end p-6">
+              <h3 class="font-heading font-bold text-xl text-white mb-2 group-hover:text-brand-blue transition-colors">Outdoor Movie Rentals</h3>
+              <p class="text-brand-muted text-sm line-clamp-3">Screen, projector, and sound for backyards, schools, and churches.</p>
             </div>
           </a>
 
-          <!-- Package 4: Silent Disco Party -->
           <a href="/silent-disco-rentals" class="relative h-[400px] rounded-xl overflow-hidden group border border-brand-border reveal card-gradient cursor-pointer block hover:no-underline" style="transition-delay: 300ms;">
-            <img src="https://media.avvalley.com/media/Avvalley-silent-disco-feastival.webp" alt="Wireless silent disco headphone system at festival with multiple color channels" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-            <div class="absolute inset-0 z-20 flex flex-col justify-end p-8">
-              <h3 class="font-heading font-bold text-2xl text-white mb-2 group-hover:text-brand-blue transition-colors">Silent Disco Party</h3>
-              <p class="text-brand-muted mb-4 line-clamp-2">Wireless headphone systems for unique entertainment at weddings, corporate events, festivals, and private parties.</p>
+            <img src="https://media.avvalley.com/media/Avvalley-silent-disco-feastival.webp" alt="Wireless silent disco headphone system at festival with multiple color channels" loading="lazy" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            <div class="absolute inset-0 z-20 flex flex-col justify-end p-6">
+              <h3 class="font-heading font-bold text-xl text-white mb-2 group-hover:text-brand-blue transition-colors">Silent Disco Rentals</h3>
+              <p class="text-brand-muted text-sm line-clamp-3">Wireless headphones for parties, weddings, schools, and festivals.</p>
             </div>
           </a>
-
         </div>
       </div>
     </section>
@@ -515,6 +544,12 @@ const faqSchema = getFAQSchema(faqItems);
               </div>
             </div>
           </div>
+
+          <div class="text-center mt-8 reveal">
+            <a href="https://search.google.com/local/writereview?placeid=ChIJe4535MIJK4cRqcadwb3UUxw" target="_blank" rel="noopener noreferrer" class="inline-block bg-brand-blue hover:bg-brand-hover text-white px-8 py-3.5 rounded font-heading font-bold uppercase tracking-wider text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-brand-blue">
+              Write A Google Review
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -725,7 +760,7 @@ const faqSchema = getFAQSchema(faqItems);
             </button>
             <div class="max-h-0 overflow-hidden transition-all duration-300 faq-content">
               <div class="px-6 pb-5 text-brand-dark text-sm leading-relaxed border-t border-gray-300 pt-4 mt-1">
-                We primarily serve Phoenix, Mesa, Tempe, Chandler, Gilbert, Scottsdale, San Tan Valley, Litchfield Park, and all surrounding Arizona communities. We specialize in outdoor event rentals throughout Maricopa County and can accommodate events across Arizona for multi-day productions.
+                We primarily serve Phoenix, Mesa, Tempe, Chandler, Gilbert, Scottsdale, San Tan Valley, Peoria, Glendale, Litchfield Park, and all surrounding Arizona communities. We specialize in outdoor event rentals throughout Maricopa County and can accommodate events across Arizona for multi-day productions.
               </div>
             </div>
           </div>
