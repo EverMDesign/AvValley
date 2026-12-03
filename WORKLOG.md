@@ -43,3 +43,21 @@ Google Business Profile update and website match to GBP (commit 6ca7b54, pushed 
 **Status:** ✅ Complete (site live; GBP services pending Google publish)
 
 ---
+
+## 2026-12-03 — 08:32
+
+Built Privacy Policy and Terms and Conditions pages, linked in footer and forms
+
+- New pages: /privacy and /terms (legal name "AV Valley", 633 W 3rd St, Tempe, AZ 85281). Privacy includes a text-message section naming EverReach and the carrier non-sharing statement.
+- Terms use placeholder business policies set by the client request: deposits non-refundable, no refunds, weather/safety and site-access rules, liability capped at amount paid, Arizona law with Maricopa County venue. Not reviewed by an attorney.
+- Footer Privacy/Terms links now point to the pages; both added to public/sitemap.xml
+- All 8 quote forms (homepage and 7 service forms): consent label now covers phone, email and text (through EverReach), links Privacy and Terms, removed "kept secure" promise
+- Research and draft copy saved to docs/privacy-and-terms-research.md
+
+**Open:** consent checkbox is still one required box that includes texts; carrier (10DLC) registration usually wants a separate unchecked SMS opt-in. Deposit amount and cancellation terms are placeholders until the client sets real ones. Legal pages not reviewed by an attorney.
+
+**Files:** src/pages/privacy.astro, src/pages/terms.astro, src/components/Footer.astro, src/components/forms/*, src/pages/index.astro, public/sitemap.xml, docs/privacy-and-terms-research.md
+
+**Status:** ✅ Complete
+
+---
