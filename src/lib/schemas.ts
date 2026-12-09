@@ -1,4 +1,4 @@
-// Central schema definitions for AvValley
+// Central schema definitions for AV Valley
 // Each function returns a specific JSON-LD schema for a page
 
 export function getOrganizationSchema() {
@@ -6,7 +6,7 @@ export function getOrganizationSchema() {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "@id": "https://www.avvalley.com",
-    "name": "AvValley",
+    "name": "AV Valley",
     "image": "https://www.avvalley.com/images/AVValley-Logo.png",
     "description": "Professional outdoor stage and AV rentals for events, churches, festivals, conferences, and production companies in Arizona.",
     "url": "https://www.avvalley.com",
@@ -131,7 +131,7 @@ export function getMobileStageRentalSchema() {
     "provider": {
       "@type": "LocalBusiness",
       "@id": "https://www.avvalley.com",
-      "name": "AvValley",
+      "name": "AV Valley",
       "telephone": "480-567-4215",
       "email": "info@avvalley.com"
     },
@@ -401,13 +401,13 @@ export function getHomepageSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "name": "AvValley",
+    "name": "AV Valley",
     "url": "https://www.avvalley.com",
     "description": "Professional outdoor stage and AV rentals for events, churches, festivals, conferences, and production companies.",
     "publisher": {
       "@type": "LocalBusiness",
       "@id": "https://www.avvalley.com",
-      "name": "AvValley"
+      "name": "AV Valley"
     }
   };
 }
