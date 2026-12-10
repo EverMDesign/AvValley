@@ -1,0 +1,58 @@
+---
+// FAQ accordion matching the pattern used on existing service pages.
+interface Props {
+  items: Array<{ question: string; answer: string }>;
+  heading: string;
+}
+
+const { items, heading } = Astro.props;
+---
+
+<section id="faq" class="py-24 bg-white border-b border-brand-border">
+  <div class="max-w-3xl mx-auto px-6">
+    <div class="text-center mb-12 reveal">
+      <h2 class="font-heading font-bold text-3xl md:text-4xl uppercase text-brand-bg mb-4">{heading}</h2>
+    </div>
+
+    <div class="space-y-4 reveal" id="faq-container">
+      {items.map((item) => (
+        <div class="border border-gray-300 bg-brand-grey rounded-lg overflow-hidden faq-item">
+          <button class="w-full text-left px-6 py-5 flex justify-between items-center focus:outline-none hover:bg-gray-200 transition-colors" aria-expanded="false">
+            <span class="font-bold text-brand-bg text-sm md:text-base pr-8">{item.question}</span>
+            <i class="ph-bold ph-caret-down text-brand-blue transition-transform duration-300 transform faq-icon shrink-0"></i>
+          </button>
+          <div class="max-h-0 overflow-hidden transition-all duration-300 faq-content">
+            <div class="px-6 pb-5 text-brand-dark text-sm leading-relaxed border-t border-gray-300 pt-4 mt-1">
+              {item.answer}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach((item) => {
+      const button = item.querySelector('button') as HTMLButtonElement;
+      const content = item.querySelector('.faq-content') as HTMLElement;
+      const icon = item.querySelector('.faq-icon') as HTMLElement;
+
+      button.addEventListener('click', () => {
+        const isOpen = content.style.maxHeight;
+        faqItems.forEach((other) => {
+          (other.querySelector('.faq-content') as HTMLElement).style.maxHeight = '';
+          (other.querySelector('.faq-icon') as HTMLElement).classList.remove('rotate-180');
+          (other.querySelector('button') as HTMLButtonElement).setAttribute('aria-expanded', 'false');
+        });
+        if (!isOpen) {
+          content.style.maxHeight = content.scrollHeight + 'px';
+          icon.classList.add('rotate-180');
+          button.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  });
+</script>

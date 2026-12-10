@@ -1,0 +1,183 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import QuoteSection from '../../components/QuoteSection.astro';
+import StageRentalForm from '../../components/forms/StageRentalForm.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import RevealScript from '../../components/RevealScript.astro';
+import { serviceAreas, getServiceArea } from '../../lib/service-areas-data';
+import { getServiceAreaSchema, getBreadcrumbSchema, getFAQSchema } from '../../lib/schemas';
+
+export function getStaticPaths() {
+  return serviceAreas.map((area) => ({ params: { slug: area.slug } }));
+}
+
+const { slug } = Astro.params;
+const area = getServiceArea(slug as string);
+if (!area) return Astro.redirect('/service-areas', 301);
+
+const canonical = `https://www.avvalley.com/service-areas/${area.slug}`;
+const schemas = [
+  getServiceAreaSchema(area),
+  getBreadcrumbSchema([
+    { name: 'Home', path: '' },
+    { name: 'Service Areas', path: '/service-areas' },
+    { name: area.city, path: `/service-areas/${area.slug}` },
+  ]),
+  getFAQSchema(area.faqs),
+];
+const nearbyAreas = area.nearby.map((s) => getServiceArea(s)).filter((a): a is NonNullable<typeof a> => Boolean(a));
+---
+
+<BaseLayout title={area.pageTitle} description={area.description} canonical={canonical}>
+  <main class="flex-grow pt-12">
+    {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+
+    <!-- Hero -->
+    <section class="relative min-h-[55vh] flex items-center justify-center overflow-hidden">
+      <div class="absolute inset-0 z-0">
+        <img src="https://media.avvalley.com/media/stage-banner.jpg" alt={area.hero.imageAlt} fetchpriority="high" decoding="async" class="w-full h-full object-cover object-center" />
+        <div class="absolute inset-0 bg-brand-bg/85"></div>
+      </div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-6 text-center my-12">
+        <nav aria-label="Breadcrumb" class="mb-6 text-sm text-brand-muted">
+          <a href="/" class="hover:text-white transition-colors">Home</a>
+          <span class="mx-2">/</span>
+          <a href="/service-areas" class="hover:text-white transition-colors">Service Areas</a>
+          <span class="mx-2">/</span>
+          <span class="text-white">{area.city}</span>
+        </nav>
+        <div class="animate-fade-in-up">
+          <p class="text-brand-blue font-heading font-bold tracking-[0.2em] text-sm md:text-base mb-4">{area.city.toUpperCase()}, {area.stateCode} · {area.county.toUpperCase()}</p>
+          <h1 class="font-heading font-bold text-3xl md:text-4xl lg:text-5xl leading-[1.1] uppercase mb-6 text-white text-balance drop-shadow-lg">{area.hero.title}</h1>
+          <p class="text-brand-muted text-lg md:text-xl max-w-3xl mx-auto mb-10 text-balance leading-relaxed">{area.hero.subtitle}</p>
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a href="#quote" class="w-full sm:w-auto bg-brand-blue hover:bg-brand-hover text-white px-8 py-4 rounded font-heading font-bold uppercase tracking-wider transition-all shadow-[0_0_20px_rgba(22,154,220,0.4)] hover:shadow-[0_0_30px_rgba(26,175,232,0.6)] hover:-translate-y-1">
+              Request a {area.city} Quote
+            </a>
+            <a href="tel:4805674215" class="w-full sm:w-auto bg-transparent border-2 border-brand-blue text-white hover:bg-brand-blue/10 px-8 py-4 rounded font-heading font-bold uppercase tracking-wider transition-all hover:-translate-y-1">
+              Call 480-567-4215
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="py-24 bg-brand-grey relative overflow-hidden">
+      <div class="absolute top-1/2 left-0 -translate-y-1/2 w-[500px] h-[500px] bg-brand-blue/5 rounded-full blur-[120px] pointer-events-none"></div>
+      <div class="max-w-4xl mx-auto px-6 relative z-10">
+        <h2 class="font-heading font-bold text-3xl md:text-4xl uppercase text-brand-bg mb-8 leading-tight reveal">{area.about.heading}</h2>
+        <div class="space-y-6 reveal">
+          {area.about.paragraphs.map((p) => <p class="text-brand-dark text-lg leading-relaxed">{p}</p>)}
+        </div>
+      </div>
+    </section>
+
+    <!-- Venues -->
+    <section class="py-24 bg-brand-secondary">
+      <div class="max-w-container mx-auto px-6">
+        <div class="max-w-3xl mb-12 reveal">
+          <h2 class="font-heading font-bold text-3xl md:text-4xl uppercase text-white mb-4">{area.venues.heading}</h2>
+          <p class="text-brand-muted text-lg leading-relaxed">{area.venues.intro}</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {area.venues.items.map((v, i) => (
+            <div class="bg-brand-card border border-brand-border rounded-xl p-8 hover:border-brand-blue transition-colors reveal" style={`transition-delay: ${(i % 3) * 100}ms;`}>
+              <i class="ph-fill ph-map-pin text-2xl text-brand-blue mb-4"></i>
+              <h3 class="font-heading font-bold text-xl text-white mb-2">{v.name}</h3>
+              <p class="text-brand-muted text-sm leading-relaxed">{v.note}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="py-24 bg-white border-y border-brand-border">
+      <div class="max-w-container mx-auto px-6">
+        <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+          <h2 class="font-heading font-bold text-3xl md:text-4xl uppercase text-brand-bg mb-4">{area.services.heading}</h2>
+          <p class="text-brand-dark text-lg">{area.services.intro}</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {area.services.cards.map((c, i) => (
+            <a href={c.href} class="bg-brand-grey border border-gray-300 rounded-xl p-8 flex flex-col hover:border-brand-blue transition-colors reveal group hover:no-underline" style={`transition-delay: ${i * 100}ms;`}>
+              <h3 class="font-heading font-bold text-xl text-brand-bg mb-3 group-hover:text-brand-blue transition-colors">{c.title}</h3>
+              <p class="text-brand-dark text-sm leading-relaxed mb-6 flex-grow">{c.description}</p>
+              <span class="text-brand-blue font-heading font-bold text-sm uppercase tracking-wider">Learn more <i class="ph-bold ph-arrow-right align-middle"></i></span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Planning / permits -->
+    <section class="py-24 bg-brand-bg relative">
+      <div class="absolute right-0 top-20 w-[400px] h-[400px] bg-brand-blue/5 rounded-full blur-[120px] pointer-events-none"></div>
+      <div class="max-w-container mx-auto px-6 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+          <div class="reveal">
+            <h2 class="font-heading font-bold text-3xl md:text-4xl uppercase text-white mb-6 leading-tight">{area.planning.heading}</h2>
+            {area.planning.paragraphs.map((p) => <p class="text-brand-muted text-lg leading-relaxed mb-6">{p}</p>)}
+            <div class="bg-brand-secondary border border-brand-border rounded-lg p-4 inline-block">
+              <p class="text-sm text-brand-muted flex items-start gap-2">
+                <i class="ph-fill ph-info text-brand-blue mt-0.5 shrink-0"></i>
+                City rules and fees change. Always confirm current requirements with {area.city} before you book.
+              </p>
+            </div>
+          </div>
+          <ul class="flex flex-col gap-4 reveal">
+            {area.planning.points.map((pt) => (
+              <li class="flex items-start gap-3 bg-brand-card border border-brand-border rounded-lg p-5">
+                <i class="ph-fill ph-check-circle text-brand-blue text-xl shrink-0 mt-0.5"></i>
+                <span class="text-brand-muted text-sm leading-relaxed">{pt}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Season / conditions -->
+    <section class="py-24 bg-brand-grey">
+      <div class="max-w-4xl mx-auto px-6">
+        <h2 class="font-heading font-bold text-3xl md:text-4xl uppercase text-brand-bg mb-8 leading-tight reveal">{area.season.heading}</h2>
+        <div class="space-y-6 reveal">
+          {area.season.paragraphs.map((p) => <p class="text-brand-dark text-lg leading-relaxed">{p}</p>)}
+        </div>
+      </div>
+    </section>
+
+    <!-- Quote -->
+    <section id="quote" class="relative py-24 overflow-hidden border-y border-brand-border bg-brand-bg">
+      <QuoteSection contactHeading="Contact Information">
+        <StageRentalForm
+          id={`${area.slug}-quote-form`}
+          heading={`Request a ${area.city} Event Quote`}
+          subheading={`Tell us about your ${area.city} event, venue, and equipment needs.`}
+          buttonLabel="REQUEST QUOTE"
+          interest={`${area.city} service area page`}
+          defaultLocation={`${area.city}, AZ`}
+        />
+      </QuoteSection>
+    </section>
+
+    <FaqAccordion items={area.faqs} heading={`${area.city} Event Rental Questions`} />
+
+    <!-- Nearby -->
+    <section class="py-16 bg-brand-grey">
+      <div class="max-w-container mx-auto px-6 text-center reveal">
+        <h2 class="font-heading font-bold text-2xl uppercase text-brand-bg mb-6">Also Serving Nearby</h2>
+        <div class="flex flex-wrap justify-center gap-3">
+          {nearbyAreas.map((n) => (
+            <a href={`/service-areas/${n.slug}`} class="px-6 py-3 rounded border border-gray-300 bg-white text-brand-bg hover:border-brand-blue hover:text-brand-blue font-heading font-bold text-sm uppercase tracking-wider transition-colors">{n.city}</a>
+          ))}
+          <a href="/service-areas" class="px-6 py-3 rounded bg-brand-blue text-white hover:bg-brand-hover font-heading font-bold text-sm uppercase tracking-wider transition-colors">All Service Areas</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <RevealScript />
+</BaseLayout>

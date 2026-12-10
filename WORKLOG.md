@@ -61,3 +61,20 @@ Built Privacy Policy and Terms and Conditions pages, linked in footer and forms
 **Status:** ✅ Complete
 
 ---
+
+## 2026-12-10 — 14:10
+
+Homepage SEO pass, LED wall and AV package pages, Service Areas section
+
+- Homepage: own meta description, hero image loads first, lazy-loaded below-fold images, better alt text, "Areas We Serve" city links, LED wall and AV package cards now link to their pages
+- New pages: /led-wall-rental, /event-av-packages, /service-areas (archive), /service-areas/{phoenix,mesa,tempe,chandler,gilbert,scottsdale,peoria,glendale}
+- City copy drawn from docs/Service Areas/*.md (research from 2026-12-10); unverified facts, fees and noise limits left out of public copy
+- Shared: src/lib/service-areas-data.ts, FaqAccordion and RevealScript components, schema functions (Service, Breadcrumb, FAQ) in src/lib/schemas.ts, StageRentalForm now takes heading/button/interest props
+- Nav: "Stage & AV" dropdown and "Service Areas" link; footer links repointed; sitemap updated (new URLs with lastmod)
+- No street address is published anywhere new (hidden on the Google Business Profile)
+
+**Open:** LED wall page has no specs (pixel pitch, sizes, brightness, weather rating, power, price range) until Michael supplies them; the note is an HTML comment in src/pages/led-wall-rental.astro. Privacy and Terms still show the Tempe street address. Research gaps (Peoria permits, several noise rules, chamber contacts) are listed in each research doc. Real event photos still needed to replace stock images. Not committed or deployed.
+
+**Files:** src/pages/index.astro, src/pages/led-wall-rental.astro, src/pages/event-av-packages.astro, src/pages/service-areas/*, src/lib/service-areas-data.ts, src/lib/schemas.ts, src/components/{Header,Footer,FaqAccordion,RevealScript}.astro, src/components/forms/StageRentalForm.astro, public/sitemap.xml, docs/business-profile.md, docs/Service Areas/*
+
+**Status:** ✅ Built locally (astro build passes); awaiting review

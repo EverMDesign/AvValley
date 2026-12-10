@@ -79,12 +79,12 @@ export function getOrganizationSchema() {
       {
         "@type": "Service",
         "name": "LED Wall Rental",
-        "url": "https://www.avvalley.com/#led-walls"
+        "url": "https://www.avvalley.com/led-wall-rental"
       },
       {
         "@type": "Service",
         "name": "Event AV Packages",
-        "url": "https://www.avvalley.com/#av-packages"
+        "url": "https://www.avvalley.com/event-av-packages"
       },
       {
         "@type": "Service",
@@ -217,32 +217,32 @@ export function getMobileStageRentalSchema() {
       {
         "@type": "Service",
         "name": "Outdoor Concert Stage Rental",
-        "url": "https://www.avvalley.com/mobile-stage-rental#concert"
+        "url": "https://www.avvalley.com/mobile-stage-rental"
       },
       {
         "@type": "Service",
         "name": "Church Outdoor Stage Rental",
-        "url": "https://www.avvalley.com/mobile-stage-rental#church"
+        "url": "https://www.avvalley.com/mobile-stage-rental"
       },
       {
         "@type": "Service",
         "name": "Corporate Event Stage Rental",
-        "url": "https://www.avvalley.com/mobile-stage-rental#corporate"
+        "url": "https://www.avvalley.com/mobile-stage-rental"
       },
       {
         "@type": "Service",
         "name": "Wedding Ceremony Stage Rental",
-        "url": "https://www.avvalley.com/mobile-stage-rental#wedding"
+        "url": "https://www.avvalley.com/mobile-stage-rental"
       },
       {
         "@type": "Service",
         "name": "Nonprofit & Community Event Stage",
-        "url": "https://www.avvalley.com/mobile-stage-rental#nonprofit"
+        "url": "https://www.avvalley.com/mobile-stage-rental"
       },
       {
         "@type": "Service",
         "name": "B2B Stage Rental for AV Companies",
-        "url": "https://www.avvalley.com/mobile-stage-rental#b2b"
+        "url": "https://www.avvalley.com/mobile-stage-rental"
       }
     ]
   };
@@ -425,5 +425,87 @@ export function getFAQSchema(faqItems: Array<{ question: string; answer: string 
         "text": item.answer
       }
     }))
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Added: LED wall, event AV packages, service area pages, breadcrumbs.
+// Business facts (phone, email, address policy) live in getOrganizationSchema();
+// these functions only reference the business by @id so nothing drifts.
+// No street address is published (it is hidden on the Google Business Profile).
+// ---------------------------------------------------------------------------
+
+const SITE_URL = "https://www.avvalley.com";
+
+const BUSINESS_REF = {
+  "@type": "LocalBusiness",
+  "@id": SITE_URL,
+  "name": "AV Valley"
+};
+
+export function getBreadcrumbSchema(crumbs: Array<{ name: string; path: string }>) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": crumbs.map((c, i) => ({
+      "@type": "ListItem",
+      "position": i + 1,
+      "name": c.name,
+      "item": `${SITE_URL}${c.path}`
+    }))
+  };
+}
+
+export function getLedWallRentalSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "LED Wall Rental",
+    "description": "Outdoor LED video wall rental for stages, festivals, churches, camps, and corporate events in Phoenix, Mesa, Tempe, and the Greater Phoenix area, with delivery, setup, and teardown.",
+    "url": `${SITE_URL}/led-wall-rental`,
+    "serviceType": "LED Video Wall Rental",
+    "provider": BUSINESS_REF,
+    "areaServed": ["Phoenix", "Mesa", "Tempe", "Chandler", "Gilbert", "Scottsdale", "Peoria", "Glendale"].map((name) => ({
+      "@type": "City",
+      "name": name,
+      "addressRegion": "AZ",
+      "addressCountry": "US"
+    }))
+  };
+}
+
+export function getEventAvPackagesSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Event AV Packages",
+    "description": "Coordinated outdoor event AV packages combining a mobile stage, sound, lighting, and LED walls or screens, with delivery, setup, and teardown across the Greater Phoenix area.",
+    "url": `${SITE_URL}/event-av-packages`,
+    "serviceType": "Event AV Package Rental",
+    "provider": BUSINESS_REF,
+    "areaServed": ["Phoenix", "Mesa", "Tempe", "Chandler", "Gilbert", "Scottsdale", "Peoria", "Glendale"].map((name) => ({
+      "@type": "City",
+      "name": name,
+      "addressRegion": "AZ",
+      "addressCountry": "US"
+    }))
+  };
+}
+
+export function getServiceAreaSchema(area: { slug: string; city: string; stateCode: string; description: string }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": `Stage, LED Wall & AV Rental in ${area.city}, ${area.stateCode}`,
+    "description": area.description,
+    "url": `${SITE_URL}/service-areas/${area.slug}`,
+    "serviceType": "Outdoor Stage and AV Equipment Rental",
+    "provider": BUSINESS_REF,
+    "areaServed": {
+      "@type": "City",
+      "name": area.city,
+      "addressRegion": area.stateCode,
+      "addressCountry": "US"
+    }
   };
 }

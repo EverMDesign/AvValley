@@ -1,0 +1,277 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import QuoteSection from '../components/QuoteSection.astro';
+import StageRentalForm from '../components/forms/StageRentalForm.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import RevealScript from '../components/RevealScript.astro';
+import { getLedWallRentalSchema, getBreadcrumbSchema, getFAQSchema } from '../lib/schemas';
+import { serviceAreas } from '../lib/service-areas-data';
+
+const faqs = [
+  {
+    question: 'What is an LED wall rental used for?',
+    answer: 'LED walls are used behind or beside a stage for image magnification, song lyrics, sponsor loops, slides, and live camera feeds. They also work as stand-alone screens for festivals, camps, church services, conferences, and brand activations.',
+  },
+  {
+    question: 'Should I rent an LED wall or a projector for an outdoor event?',
+    answer: 'LED walls are the better choice when your event starts before sunset or has ambient light, because they stay readable in daylight. Projectors work well for evening movie nights and presentations once it is dark. We rent both, and we can recommend one based on your start time and venue.',
+  },
+  {
+    question: 'Can an LED wall be added to a mobile stage?',
+    answer: 'Yes. LED walls can be integrated with our 22′ × 20′ mobile stage as a backdrop or side screens, or set up independently elsewhere on your site.',
+  },
+  {
+    question: 'What do you need to give me an LED wall quote?',
+    answer: 'The event date and address, whether it is day or night, how far the farthest viewer will be from the screen, the audience size, and what you plan to show (slides, video, live camera, or lyrics). Site access and power details also help.',
+  },
+  {
+    question: 'Are delivery, setup, and teardown included?',
+    answer: 'Yes. Professional delivery, setup, and teardown by our crew are part of the rental, and our team reviews the site for access and safe installation before confirming.',
+  },
+  {
+    question: 'Do you provide a technician to run the screen?',
+    answer: 'Technical support and operator services are available for our packaged rentals. If you need someone to run content or switch sources during the event, mention it when you request a quote.',
+  },
+  {
+    question: 'How is LED wall rental priced?',
+    answer: 'Pricing depends on the size of the wall, rental length, delivery distance, and whether it is combined with a stage, sound, or lighting. We provide a custom quote after reviewing your event details.',
+  },
+];
+
+const schemas = [
+  getLedWallRentalSchema(),
+  getBreadcrumbSchema([
+    { name: 'Home', path: '' },
+    { name: 'LED Wall Rental', path: '/led-wall-rental' },
+  ]),
+  getFAQSchema(faqs),
+];
+---
+
+<BaseLayout
+  title="LED Wall Rental in Phoenix, Mesa & Tempe, AZ | AV Valley"
+  description="Outdoor LED video wall rental in Phoenix, Mesa, Tempe, and across the Valley for stages, festivals, churches, and camps. Setup and teardown included."
+  canonical="https://www.avvalley.com/led-wall-rental"
+>
+  <!--
+    TODO (get from Michael before final publish): LED panel pixel pitch, available wall sizes,
+    brightness (nits) and weather rating, power draw, accepted inputs, and a price range.
+    No specs are published on this page until they are confirmed.
+  -->
+  <main class="flex-grow pt-12">
+    {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+
+    <!-- Hero -->
+    <section class="relative min-h-[60vh] flex items-center justify-center overflow-hidden">
+      <div class="absolute inset-0 z-0">
+        <img src="https://media.avvalley.com/media/IMG_2218.jpg" alt="Concert stage production setup with an LED video wall for an outdoor event" fetchpriority="high" decoding="async" class="w-full h-full object-cover object-center" />
+        <div class="absolute inset-0 bg-brand-bg/85"></div>
+      </div>
+      <div class="relative z-10 max-w-7xl mx-auto px-6 text-center my-12">
+        <div class="animate-fade-in-up">
+          <p class="text-brand-blue font-heading font-bold tracking-[0.2em] text-sm md:text-base mb-4">LED WALL RENTAL</p>
+          <h1 class="font-heading font-bold text-3xl md:text-4xl lg:text-5xl leading-[1.1] uppercase mb-2 text-white text-balance drop-shadow-lg">LED Wall Rental in Phoenix, Mesa & Tempe</h1>
+          <p class="text-brand-blue font-heading font-bold tracking-widest text-sm md:text-base mb-6">Serving Phoenix, Scottsdale, Mesa, Tempe, Chandler, Gilbert, Peoria, Glendale & San Tan Valley</p>
+          <p class="text-brand-muted text-lg md:text-xl max-w-3xl mx-auto mb-10 text-balance leading-relaxed">
+            Large LED video walls for stages, camps, churches, festivals, and outdoor events, delivered and set up by AV Valley.
+          </p>
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
+            <a href="#quote" class="w-full sm:w-auto bg-brand-blue hover:bg-brand-hover text-white px-8 py-4 rounded font-heading font-bold uppercase tracking-wider transition-all shadow-[0_0_20px_rgba(22,154,220,0.4)] hover:shadow-[0_0_30px_rgba(26,175,232,0.6)] hover:-translate-y-1">Request LED Wall Quote</a>
+            <a href="/event-av-packages" class="w-full sm:w-auto bg-transparent border-2 border-brand-blue text-white hover:bg-brand-blue/10 px-8 py-4 rounded font-heading font-bold uppercase tracking-wider transition-all hover:-translate-y-1">See Event AV Packages</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Intro -->
+    <section class="py-24 bg-brand-grey relative overflow-hidden">
+      <div class="max-w-container mx-auto px-6 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div class="relative rounded-2xl overflow-hidden border border-brand-border shadow-2xl reveal group">
+            <img src="https://media.avvalley.com/media/avValley-stage.jpg" alt="Outdoor concert stage with professional lighting and screens at night" loading="lazy" decoding="async" class="w-full h-auto object-cover aspect-[4/3] group-hover:scale-105 transition-transform duration-700" />
+            <div class="absolute inset-0 bg-brand-secondary/40 mix-blend-multiply pointer-events-none"></div>
+          </div>
+          <div class="reveal">
+            <p class="text-brand-blue font-heading font-bold tracking-[0.2em] text-sm mb-3">VISIBLE IN ARIZONA DAYLIGHT</p>
+            <h2 class="font-heading font-bold text-3xl md:text-4xl uppercase text-brand-bg mb-6 leading-tight">Video Walls Built For Outdoor Events</h2>
+            <p class="text-brand-dark text-lg mb-8 leading-relaxed">
+              An LED wall keeps content readable when the sun is still up, which projectors cannot do. Use it behind the stage, beside it, or as a stand-alone screen, and AV Valley handles delivery, setup, and teardown.
+            </p>
+            <ul class="flex flex-col gap-4 mb-10">
+              {[
+                'Side and backdrop screens for concerts and festivals',
+                'Song lyrics and sermon slides for church services',
+                'Camps, schools, and community events',
+                'Keynotes and presentations at conferences',
+                'Sponsor loops and brand activations',
+                'Live camera feeds for large crowds',
+              ].map((item) => (
+                <li class="flex items-start gap-3">
+                  <i class="ph-fill ph-check-circle text-brand-blue text-xl shrink-0 mt-0.5"></i>
+                  <span class="text-brand-bg">{item}</span>
+                </li>
+              ))}
+            </ul>
+            <a href="#quote" class="inline-block text-center bg-brand-blue hover:bg-brand-hover text-white px-8 py-3.5 rounded font-heading font-bold uppercase tracking-wider transition-colors shadow-[0_0_15px_rgba(22,154,220,0.3)]">Request A Custom Quote</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- At a glance -->
+    <section class="py-16 bg-white border-y border-brand-border">
+      <div class="max-w-container mx-auto px-6">
+        <div class="text-center mb-12 reveal">
+          <h2 class="font-heading font-bold text-3xl uppercase text-brand-bg">LED Wall Rental At A Glance</h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {[
+            { icon: 'ph-sun', title: 'Daytime Visibility', text: 'Readable in daylight, unlike projection' },
+            { icon: 'ph-stack', title: 'Stage Integration', text: 'Add to our mobile stage or run stand-alone' },
+            { icon: 'ph-truck', title: 'Setup Included', text: 'Delivery, setup, and teardown by our crew' },
+            { icon: 'ph-calendar-plus', title: 'Multi-Day Options', text: 'Single-day and extended rentals available' },
+          ].map((c, i) => (
+            <div class="bg-brand-grey border border-gray-300 p-6 rounded-xl text-center hover:border-brand-blue transition-colors reveal" style={`transition-delay: ${i * 100}ms;`}>
+              <i class={`ph ${c.icon} text-3xl text-brand-blue mb-4`}></i>
+              <h3 class="font-heading font-bold text-lg text-brand-bg mb-2 uppercase">{c.title}</h3>
+              <p class="text-brand-dark text-sm">{c.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- LED vs projector -->
+    <section class="py-24 bg-brand-bg relative">
+      <div class="max-w-container mx-auto px-6 relative z-10">
+        <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+          <h2 class="font-heading font-bold text-3xl md:text-4xl uppercase text-white mb-4">LED Wall or Projector?</h2>
+          <p class="text-brand-muted text-lg">The right screen depends on when your event happens and how much light is around it.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div class="bg-brand-card border border-brand-blue/50 rounded-xl p-8 reveal">
+            <h3 class="font-heading font-bold text-2xl text-white mb-4">Choose an LED wall when</h3>
+            <ul class="flex flex-col gap-3 text-sm text-brand-muted">
+              <li class="flex items-start gap-3"><i class="ph-bold ph-check text-brand-blue mt-0.5"></i> Your event starts before sunset or runs in daylight</li>
+              <li class="flex items-start gap-3"><i class="ph-bold ph-check text-brand-blue mt-0.5"></i> There is ambient light from parking lots, streets, or stage lighting</li>
+              <li class="flex items-start gap-3"><i class="ph-bold ph-check text-brand-blue mt-0.5"></i> You need a screen beside or behind the stage for image magnification</li>
+              <li class="flex items-start gap-3"><i class="ph-bold ph-check text-brand-blue mt-0.5"></i> You want sponsor loops, lyrics, or slides that stay sharp for a large crowd</li>
+            </ul>
+          </div>
+          <div class="bg-brand-card border border-brand-border rounded-xl p-8 reveal" style="transition-delay: 100ms;">
+            <h3 class="font-heading font-bold text-2xl text-white mb-4">Choose a projector when</h3>
+            <ul class="flex flex-col gap-3 text-sm text-brand-muted">
+              <li class="flex items-start gap-3"><i class="ph-bold ph-check text-brand-blue mt-0.5"></i> Your event happens after dark, such as an outdoor movie night</li>
+              <li class="flex items-start gap-3"><i class="ph-bold ph-check text-brand-blue mt-0.5"></i> You need a very large image for a one-evening screening</li>
+              <li class="flex items-start gap-3"><i class="ph-bold ph-check text-brand-blue mt-0.5"></i> You are projecting onto a building or custom surface</li>
+            </ul>
+            <div class="mt-6 flex flex-wrap gap-3">
+              <a href="/rent-projector" class="text-brand-blue font-heading font-bold text-sm uppercase tracking-wider hover:text-brand-hover transition-colors">Projector rentals →</a>
+              <a href="/outdoor-movie-rentals" class="text-brand-blue font-heading font-bold text-sm uppercase tracking-wider hover:text-brand-hover transition-colors">Outdoor movies →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What we need to quote -->
+    <section class="py-24 bg-brand-secondary">
+      <div class="max-w-container mx-auto px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+          <div class="reveal">
+            <h2 class="font-heading font-bold text-3xl md:text-4xl uppercase text-white mb-6 leading-tight">Tell Us About Your Screen Needs</h2>
+            <p class="text-brand-muted text-lg leading-relaxed mb-6">
+              The right wall size depends on how far your audience sits from the screen and how bright the surroundings are. A few details are enough to get an accurate quote.
+            </p>
+            <div class="bg-brand-bg border border-brand-border rounded-lg p-4 inline-block">
+              <p class="text-sm text-brand-muted flex items-start gap-2">
+                <i class="ph-fill ph-info text-brand-blue mt-0.5 shrink-0"></i>
+                Site access and setup conditions are reviewed before confirmation to make sure the property is suitable for safe installation.
+              </p>
+            </div>
+          </div>
+          <ul class="flex flex-col gap-4 reveal">
+            {[
+              'Event date, time of day, and address',
+              'Indoor or outdoor, and the ground surface',
+              'Audience size and distance to the farthest viewer',
+              'What you plan to show: slides, video, lyrics, or live camera',
+              'Whether the wall goes with a stage, sound, or lighting',
+              'Power available on site and delivery access',
+            ].map((item) => (
+              <li class="flex items-start gap-3 bg-brand-card border border-brand-border rounded-lg p-5">
+                <i class="ph-fill ph-check-circle text-brand-blue text-xl shrink-0 mt-0.5"></i>
+                <span class="text-brand-muted text-sm leading-relaxed">{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonial -->
+    <section class="py-24 bg-brand-grey">
+      <div class="max-w-3xl mx-auto px-6 text-center reveal">
+        <i class="ph-fill ph-quotes text-4xl text-brand-blue mb-6"></i>
+        <p class="text-brand-bg text-xl leading-relaxed mb-6">
+          “Rented an LED wall for our summer camp from AV Valley and had an exceptional experience. The wall itself was a great product and the support before the rental was great. Would absolutely recommend rentals from AV Valley!”
+        </p>
+        <p class="font-heading font-bold text-brand-bg">Jordan</p>
+        <p class="text-brand-dark text-sm">Summer Camp Event · LED Wall Rental</p>
+      </div>
+    </section>
+
+    <!-- Related -->
+    <section class="py-24 bg-white border-t border-gray-300">
+      <div class="max-w-container mx-auto px-6">
+        <div class="text-center mb-14 reveal">
+          <h2 class="font-heading font-bold text-3xl md:text-4xl uppercase text-brand-bg mb-4">Pair Your LED Wall With More</h2>
+          <p class="text-brand-dark text-lg">Build one coordinated setup instead of juggling vendors.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+          <a href="/mobile-stage-rental" class="relative h-48 rounded-xl overflow-hidden group border border-brand-border reveal card-gradient">
+            <img src="https://media.avvalley.com/media/stage-banner.jpg" alt="Mobile stage for outdoor events in Arizona" loading="lazy" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            <div class="absolute inset-0 z-20 flex flex-col justify-end p-6"><h3 class="font-heading font-bold text-xl text-white group-hover:text-brand-blue transition-colors">Mobile Stage Rental</h3></div>
+          </a>
+          <a href="/event-av-packages" class="relative h-48 rounded-xl overflow-hidden group border border-brand-border reveal card-gradient" style="transition-delay: 100ms;">
+            <img src="https://media.avvalley.com/media/avValley-stage.jpg" alt="Outdoor concert stage with sound and lighting" loading="lazy" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            <div class="absolute inset-0 z-20 flex flex-col justify-end p-6"><h3 class="font-heading font-bold text-xl text-white group-hover:text-brand-blue transition-colors">Event AV Packages</h3></div>
+          </a>
+          <a href="/rent-projector" class="relative h-48 rounded-xl overflow-hidden group border border-brand-border reveal card-gradient" style="transition-delay: 200ms;">
+            <img src="https://media.avvalley.com/media/Christie%20HD14K-M%2012,500%20Lumen.webp" alt="Professional event projector rental" loading="lazy" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            <div class="absolute inset-0 z-20 flex flex-col justify-end p-6"><h3 class="font-heading font-bold text-xl text-white group-hover:text-brand-blue transition-colors">Projector Rentals</h3></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cities -->
+    <section class="py-16 bg-brand-grey border-t border-gray-300">
+      <div class="max-w-container mx-auto px-6 text-center reveal">
+        <h2 class="font-heading font-bold text-2xl uppercase text-brand-bg mb-6">LED Wall Rental by City</h2>
+        <div class="flex flex-wrap justify-center gap-3">
+          {serviceAreas.map((a) => (
+            <a href={`/service-areas/${a.slug}`} class="px-6 py-3 rounded border border-gray-300 bg-white text-brand-bg hover:border-brand-blue hover:text-brand-blue font-heading font-bold text-sm uppercase tracking-wider transition-colors">{a.city}</a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Quote -->
+    <section id="quote" class="relative py-24 overflow-hidden border-y border-brand-border bg-brand-bg">
+      <QuoteSection contactHeading="Contact Information">
+        <StageRentalForm
+          id="led-wall-quote-form"
+          heading="Request an LED Wall Quote"
+          subheading="Tell us about your event, venue, and screen needs."
+          buttonLabel="REQUEST LED WALL QUOTE"
+          interest="LED Wall Rental"
+        />
+      </QuoteSection>
+    </section>
+
+    <FaqAccordion items={faqs} heading="LED Wall Rental Questions" />
+  </main>
+
+  <RevealScript />
+</BaseLayout>

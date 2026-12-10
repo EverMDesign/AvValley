@@ -1,0 +1,189 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import QuoteSection from '../components/QuoteSection.astro';
+import StageRentalForm from '../components/forms/StageRentalForm.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import RevealScript from '../components/RevealScript.astro';
+import { getEventAvPackagesSchema, getBreadcrumbSchema, getFAQSchema } from '../lib/schemas';
+import { serviceAreas } from '../lib/service-areas-data';
+
+const eventTypes = [
+  { icon: 'ph-church', title: 'Churches & Ministries', text: 'Worship nights, baptisms, and outdoor services. Stage + Sound covers speaking and small teams, and the Band-Ready package covers full worship bands, with a screen for lyrics.' },
+  { icon: 'ph-microphone-stage', title: 'Festivals & Concerts', text: 'Band-Ready and Full Event packages with line-array sound, subwoofers, monitors, lighting, and LED walls for crowds in daylight.' },
+  { icon: 'ph-presentation-chart', title: 'Conferences & Speakers', text: 'Stage, microphones, podium, and screens for keynotes and outdoor corporate gatherings.' },
+  { icon: 'ph-buildings', title: 'Cities & Community Events', text: 'Stage, sound, and screens for municipal celebrations, holiday lightings, and park concerts.' },
+  { icon: 'ph-graduation-cap', title: 'Schools & Nonprofits', text: 'Flexible packages for school programs, fundraisers, and benefit events that need clear sound and visibility.' },
+  { icon: 'ph-wrench', title: 'AV & Production Companies', text: 'B2B subrentals of stages, sound, lighting, and screens to supplement your own inventory.' },
+];
+
+const tiers = [
+  { name: 'Stage-Only', summary: 'Mobile stage with delivery, setup, and breakdown. Best if you already have your own AV team.', includes: ['Mobile stage', 'Delivery, setup, and breakdown', 'Optional add-ons'] },
+  { name: 'Stage + Sound', summary: 'Best for speaking events, churches, and smaller productions.', includes: ['Mobile stage', 'Main speakers, mixer, and microphones', 'Optional podium and stage monitors'] },
+  { name: 'Band-Ready', summary: 'Best for concerts, worship teams, festivals, and live bands.', includes: ['Mobile stage', 'Line-array sound and subwoofers', 'Stage monitors, mixer, and microphones', 'Stage lighting'], popular: true },
+  { name: 'Full Event AV', summary: 'Best for larger productions that need staging, audio, lighting, and visuals coordinated.', includes: ['Mobile stage', 'Professional sound, monitors, microphones, and lighting', 'LED walls or side screens available', 'Podium and speaking support'] },
+];
+
+const faqs = [
+  { question: 'What is included in an event AV package?', answer: 'Packages are built around our 22′ × 20′ mobile stage and can add sound, lighting, microphones, stage monitors, podium, and LED walls or screens, plus delivery, setup, and teardown. We tailor the mix to your event.' },
+  { question: 'Can I build a custom package?', answer: 'Yes. The four levels above are starting points. Tell us your event type, audience size, location, and schedule and we will build a custom package.' },
+  { question: 'How much does an AV package cost?', answer: 'Mobile stage rentals typically run approximately $3,000 to $4,000 for the first day and approximately $1,000 for each additional day. Sound, lighting, and LED wall additions are quoted by event based on equipment, duration, delivery distance, and site conditions.' },
+  { question: 'Do you provide a sound technician or operator?', answer: 'Technical support and operator services are available for our packaged rentals. Stage-only rentals do not include operator support, so mention your needs when requesting a quote.' },
+  { question: 'Can you work at a church, school, or park?', answer: 'Yes. We review the site for access, ground surface, and power before confirming, and we can supply stage dimensions and equipment lists for any permit your city requires.' },
+  { question: 'Do you rent equipment to other AV companies?', answer: 'Yes. We frequently provide B2B subrentals of stages, sound, lighting, and screens to production companies.' },
+  { question: 'How far ahead should I book?', answer: 'Book as soon as your date is confirmed, especially for spring and fall. Thirty to sixty days is ideal, though we can sometimes accommodate shorter notice depending on availability.' },
+];
+
+const schemas = [
+  getEventAvPackagesSchema(),
+  getBreadcrumbSchema([
+    { name: 'Home', path: '' },
+    { name: 'Event AV Packages', path: '/event-av-packages' },
+  ]),
+  getFAQSchema(faqs),
+];
+---
+
+<BaseLayout
+  title="Event AV Packages in Phoenix, AZ | AV Valley"
+  description="Outdoor event AV packages in Phoenix, Mesa, Tempe, and the Valley: mobile stage, sound, lighting, and LED walls coordinated by one provider. Setup included."
+  canonical="https://www.avvalley.com/event-av-packages"
+>
+  <main class="flex-grow pt-12">
+    {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+
+    <!-- Hero -->
+    <section class="relative min-h-[60vh] flex items-center justify-center overflow-hidden">
+      <div class="absolute inset-0 z-0">
+        <img src="https://media.avvalley.com/media/avValley-stage.jpg" alt="Outdoor concert stage with professional sound and lighting at night" fetchpriority="high" decoding="async" class="w-full h-full object-cover object-center" />
+        <div class="absolute inset-0 bg-brand-bg/85"></div>
+      </div>
+      <div class="relative z-10 max-w-7xl mx-auto px-6 text-center my-12">
+        <div class="animate-fade-in-up">
+          <p class="text-brand-blue font-heading font-bold tracking-[0.2em] text-sm md:text-base mb-4">EVENT AV PACKAGES</p>
+          <h1 class="font-heading font-bold text-3xl md:text-4xl lg:text-5xl leading-[1.1] uppercase mb-2 text-white text-balance drop-shadow-lg">Event AV Packages in Phoenix, Mesa & Tempe</h1>
+          <p class="text-brand-blue font-heading font-bold tracking-widest text-sm md:text-base mb-6">Serving Phoenix, Scottsdale, Mesa, Tempe, Chandler, Gilbert, Peoria, Glendale & San Tan Valley</p>
+          <p class="text-brand-muted text-lg md:text-xl max-w-3xl mx-auto mb-10 text-balance leading-relaxed">
+            One provider for the stage, sound, lighting, and screens, built around your event, your venue, and your schedule.
+          </p>
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a href="#quote" class="w-full sm:w-auto bg-brand-blue hover:bg-brand-hover text-white px-8 py-4 rounded font-heading font-bold uppercase tracking-wider transition-all shadow-[0_0_20px_rgba(22,154,220,0.4)] hover:shadow-[0_0_30px_rgba(26,175,232,0.6)] hover:-translate-y-1">Build Your Event Package</a>
+            <a href="#packages" class="w-full sm:w-auto bg-transparent border-2 border-brand-blue text-white hover:bg-brand-blue/10 px-8 py-4 rounded font-heading font-bold uppercase tracking-wider transition-all hover:-translate-y-1">Compare Packages</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- One provider -->
+    <section class="py-24 bg-brand-grey">
+      <div class="max-w-4xl mx-auto px-6">
+        <h2 class="font-heading font-bold text-3xl md:text-4xl uppercase text-brand-bg mb-8 leading-tight reveal">One Provider. One Coordinated Setup.</h2>
+        <div class="space-y-6 reveal">
+          <p class="text-brand-dark text-lg leading-relaxed">
+            Booking the stage from one company, sound from another, and screens from a third means three delivery windows, three power plans, and three people to call when something changes. An AV Valley package puts the major pieces under one rental plan, with one crew handling delivery, setup, and teardown.
+          </p>
+          <p class="text-brand-dark text-lg leading-relaxed">
+            Every package starts from your event: the audience size, whether it runs in daylight or after dark, the ground surface, and what your city requires. We then size the stage, sound, lighting, and screens to match.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Packages -->
+    <section id="packages" class="py-24 bg-brand-bg relative">
+      <div class="absolute right-0 top-20 w-[400px] h-[400px] bg-brand-blue/5 rounded-full blur-[120px] pointer-events-none"></div>
+      <div class="max-w-container mx-auto px-6 relative z-10">
+        <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+          <h2 class="font-heading font-bold text-3xl md:text-4xl uppercase text-white mb-4">Choose The Level of Support You Need</h2>
+          <p class="text-brand-muted text-lg">Four starting points. Each one can be adjusted to your event.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {tiers.map((t, i) => (
+            <div class={`bg-brand-card border ${t.popular ? 'border-brand-blue/50' : 'border-brand-border'} relative overflow-hidden rounded-xl p-8 flex flex-col reveal group hover:border-brand-blue transition-colors`} style={`transition-delay: ${(i % 2) * 100}ms;`}>
+              {t.popular && <div class="absolute top-0 right-0 bg-brand-blue text-white text-xs font-bold px-3 py-1 rounded-bl-lg uppercase">Popular</div>}
+              <h3 class="font-heading font-bold text-2xl text-white mb-2">{t.name}</h3>
+              <p class="text-brand-blue text-sm font-medium mb-6">{t.summary}</p>
+              <ul class="flex flex-col gap-3 mb-8 flex-grow">
+                {t.includes.map((inc) => (
+                  <li class="flex items-start gap-3 text-sm text-brand-muted"><i class="ph-bold ph-check text-brand-blue mt-0.5"></i> {inc}</li>
+                ))}
+              </ul>
+              <a href="#quote" class={`w-full text-center ${t.popular ? 'bg-brand-blue hover:bg-brand-hover shadow-[0_0_15px_rgba(22,154,220,0.3)]' : 'bg-transparent border border-brand-border group-hover:border-brand-blue'} text-white px-6 py-3 rounded font-heading font-bold uppercase tracking-wider text-sm transition-colors mt-auto`}>Request Package Quote</a>
+            </div>
+          ))}
+        </div>
+        <p class="text-center text-brand-muted text-sm mt-10 reveal">Need LED walls with any package? See our <a href="/led-wall-rental" class="text-brand-blue hover:text-brand-hover underline">LED wall rental page</a>.</p>
+      </div>
+    </section>
+
+    <!-- By event type -->
+    <section class="py-24 bg-white border-y border-brand-border">
+      <div class="max-w-container mx-auto px-6">
+        <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+          <h2 class="font-heading font-bold text-3xl md:text-4xl uppercase text-brand-bg mb-4">Which Package Fits Your Event?</h2>
+          <p class="text-brand-dark text-lg">A quick guide by event type.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {eventTypes.map((e, i) => (
+            <div class="bg-brand-grey border border-gray-300 rounded-xl p-8 hover:border-brand-blue transition-colors reveal" style={`transition-delay: ${(i % 3) * 100}ms;`}>
+              <i class={`ph ${e.icon} text-3xl text-brand-blue mb-4`}></i>
+              <h3 class="font-heading font-bold text-xl text-brand-bg mb-3">{e.title}</h3>
+              <p class="text-brand-dark text-sm leading-relaxed">{e.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section class="py-24 bg-brand-secondary">
+      <div class="max-w-container mx-auto px-6">
+        <div class="text-center mb-14 reveal">
+          <h2 class="font-heading font-bold text-3xl md:text-4xl uppercase text-white">From Inquiry to Event Day</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {[
+            { n: '1', t: 'Tell Us About the Event', d: 'Share the date, address, audience size, and what you want to show or hear.' },
+            { n: '2', t: 'Build the Package', d: 'We recommend the stage, sound, lighting, and screens that fit your site and schedule.' },
+            { n: '3', t: 'Confirm Logistics', d: 'We review site access, ground surface, and power, and supply equipment details for permits.' },
+            { n: '4', t: 'Event Day', d: 'Our crew delivers, sets up, and tears down so you can focus on the event.' },
+          ].map((s, i) => (
+            <div class="bg-brand-card border border-brand-border rounded-xl p-8 reveal" style={`transition-delay: ${i * 100}ms;`}>
+              <div class="w-10 h-10 rounded-full bg-brand-blue text-white font-heading font-bold flex items-center justify-center mb-4">{s.n}</div>
+              <h3 class="font-heading font-bold text-xl text-white mb-3">{s.t}</h3>
+              <p class="text-brand-muted text-sm leading-relaxed">{s.d}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Cities -->
+    <section class="py-16 bg-brand-grey">
+      <div class="max-w-container mx-auto px-6 text-center reveal">
+        <h2 class="font-heading font-bold text-2xl uppercase text-brand-bg mb-6">Event AV Packages by City</h2>
+        <div class="flex flex-wrap justify-center gap-3">
+          {serviceAreas.map((a) => (
+            <a href={`/service-areas/${a.slug}`} class="px-6 py-3 rounded border border-gray-300 bg-white text-brand-bg hover:border-brand-blue hover:text-brand-blue font-heading font-bold text-sm uppercase tracking-wider transition-colors">{a.city}</a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Quote -->
+    <section id="quote" class="relative py-24 overflow-hidden border-y border-brand-border bg-brand-bg">
+      <QuoteSection contactHeading="Contact Information">
+        <StageRentalForm
+          id="av-packages-quote-form"
+          heading="Build Your Event Package"
+          subheading="Tell us about your event and which equipment you are considering."
+          buttonLabel="REQUEST PACKAGE QUOTE"
+          interest="Event AV Package"
+        />
+      </QuoteSection>
+    </section>
+
+    <FaqAccordion items={faqs} heading="Event AV Package Questions" />
+  </main>
+
+  <RevealScript />
+</BaseLayout>

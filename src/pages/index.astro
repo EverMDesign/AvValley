@@ -53,6 +53,7 @@ const faqSchema = getFAQSchema(faqItems);
 
 <BaseLayout
   title="Audiovisual Equipment & Stage Rental in Phoenix, AZ | AV Valley"
+  description="Outdoor mobile stage, LED wall, projector, and AV equipment rental in Phoenix, Mesa, Tempe, and San Tan Valley, AZ. Delivery, setup, and teardown included."
   canonical="https://www.avvalley.com"
 >
   <main class="flex-grow" style="margin-top: 80px;">
@@ -64,7 +65,7 @@ const faqSchema = getFAQSchema(faqItems);
     <!-- Hero Section -->
     <section class="relative min-h-[90vh] flex items-center justify-center pt-20 overflow-hidden">
       <div class="absolute inset-0 z-0">
-        <img src="https://media.avvalley.com/media/avValley-stage.jpg" alt="Large outdoor concert stage at night with professional lighting" class="w-full h-full object-cover object-center" />
+        <img src="https://media.avvalley.com/media/avValley-stage.jpg" alt="Large outdoor concert stage at night with professional lighting" fetchpriority="high" loading="eager" decoding="async" class="w-full h-full object-cover object-center" />
         <div class="absolute inset-0 bg-brand-bg/85"></div>
       </div>
 
@@ -143,7 +144,7 @@ const faqSchema = getFAQSchema(faqItems);
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <!-- Image -->
           <div class="relative rounded-2xl overflow-hidden border border-brand-border shadow-2xl reveal group">
-            <img src="https://media.avvalley.com/media/IMG_2229.jpg" alt="22x20 Mobile Stage Setup" class="w-full h-auto object-cover aspect-[4/3] group-hover:scale-105 transition-transform duration-700" />
+            <img src="https://media.avvalley.com/media/IMG_2229.jpg" alt="22 by 20 foot mobile stage set up for an outdoor event in Arizona" loading="lazy" decoding="async" class="w-full h-auto object-cover aspect-[4/3] group-hover:scale-105 transition-transform duration-700" />
             <div class="absolute inset-0 bg-brand-secondary/40 mix-blend-multiply pointer-events-none"></div>
 
             <div class="absolute bottom-6 right-6 bg-brand-bg/90 backdrop-blur border border-brand-border px-4 py-2 rounded-lg flex gap-4">
@@ -222,7 +223,7 @@ const faqSchema = getFAQSchema(faqItems);
             </div>
           </a>
 
-          <a href="#quote" id="led-walls" class="relative h-[400px] rounded-xl overflow-hidden group border border-brand-border reveal card-gradient cursor-pointer block hover:no-underline" style="transition-delay: 100ms;">
+          <a href="/led-wall-rental" id="led-walls" class="relative h-[400px] rounded-xl overflow-hidden group border border-brand-border reveal card-gradient cursor-pointer block hover:no-underline" style="transition-delay: 100ms;">
             <img src="https://media.avvalley.com/media/IMG_2218.jpg" alt="Concert stage production setup for an outdoor event" loading="lazy" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
             <div class="absolute inset-0 z-20 flex flex-col justify-end p-6">
               <h3 class="font-heading font-bold text-xl text-white mb-2 group-hover:text-brand-blue transition-colors">LED Wall Rental</h3>
@@ -230,7 +231,7 @@ const faqSchema = getFAQSchema(faqItems);
             </div>
           </a>
 
-          <a href="#quote" class="relative h-[400px] rounded-xl overflow-hidden group border border-brand-border reveal card-gradient cursor-pointer block hover:no-underline" style="transition-delay: 200ms;">
+          <a href="/event-av-packages" class="relative h-[400px] rounded-xl overflow-hidden group border border-brand-border reveal card-gradient cursor-pointer block hover:no-underline" style="transition-delay: 200ms;">
             <img src="https://media.avvalley.com/media/avValley-stage.jpg" alt="Outdoor concert stage with professional sound and lighting" loading="lazy" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
             <div class="absolute inset-0 z-20 flex flex-col justify-end p-6">
               <h3 class="font-heading font-bold text-xl text-white mb-2 group-hover:text-brand-blue transition-colors">Custom Event AV Packages</h3>
@@ -405,7 +406,7 @@ const faqSchema = getFAQSchema(faqItems);
 
           <!-- Image -->
           <div class="order-1 lg:order-2 relative rounded-2xl overflow-hidden border border-brand-border shadow-2xl reveal">
-            <img src="https://media.avvalley.com/media/IMG_2218.jpg" alt="Concert Stage Setup Production" class="w-full h-auto object-cover aspect-square md:aspect-[4/5] object-center" />
+            <img src="https://media.avvalley.com/media/IMG_2218.jpg" alt="Mobile concert stage with lighting and sound production for an Arizona event" loading="lazy" decoding="async" class="w-full h-auto object-cover aspect-square md:aspect-[4/5] object-center" />
             <div class="absolute inset-0 bg-brand-bg/30"></div>
           </div>
         </div>
@@ -443,7 +444,7 @@ const faqSchema = getFAQSchema(faqItems);
     <section id="subrentals" class="py-12 bg-brand-bg">
       <div class="max-w-container mx-auto px-6 reveal">
         <div class="relative rounded-2xl overflow-hidden border border-brand-border card-gradient group">
-          <img src="https://images.unsplash.com/photo-1598368195835-91e67f80c9d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="AV Equipment Flight Cases" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+          <img src="https://images.unsplash.com/photo-1598368195835-91e67f80c9d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Road cases of stage, sound, and lighting equipment available for AV subrental" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
 
           <div class="relative z-20 p-10 md:p-16 flex flex-col md:flex-row items-start md:items-center justify-between gap-10">
             <div class="max-w-xl">
@@ -555,9 +556,27 @@ const faqSchema = getFAQSchema(faqItems);
     </section>
 
     <!-- Quote Request Section -->
+    <!-- Areas We Serve -->
+    <section class="py-16 bg-brand-grey border-t border-gray-300">
+      <div class="max-w-container mx-auto px-6 text-center reveal">
+        <h2 class="font-heading font-bold text-2xl uppercase text-brand-bg mb-3">Areas We Serve</h2>
+        <p class="text-brand-dark mb-6">Local venues, planning notes, and event rentals for each city.</p>
+        <div class="flex flex-wrap justify-center gap-3">
+          <a href="/service-areas/phoenix" class="px-6 py-3 rounded border border-gray-300 bg-white text-brand-bg hover:border-brand-blue hover:text-brand-blue font-heading font-bold text-sm uppercase tracking-wider transition-colors">Phoenix</a>
+          <a href="/service-areas/mesa" class="px-6 py-3 rounded border border-gray-300 bg-white text-brand-bg hover:border-brand-blue hover:text-brand-blue font-heading font-bold text-sm uppercase tracking-wider transition-colors">Mesa</a>
+          <a href="/service-areas/tempe" class="px-6 py-3 rounded border border-gray-300 bg-white text-brand-bg hover:border-brand-blue hover:text-brand-blue font-heading font-bold text-sm uppercase tracking-wider transition-colors">Tempe</a>
+          <a href="/service-areas/chandler" class="px-6 py-3 rounded border border-gray-300 bg-white text-brand-bg hover:border-brand-blue hover:text-brand-blue font-heading font-bold text-sm uppercase tracking-wider transition-colors">Chandler</a>
+          <a href="/service-areas/gilbert" class="px-6 py-3 rounded border border-gray-300 bg-white text-brand-bg hover:border-brand-blue hover:text-brand-blue font-heading font-bold text-sm uppercase tracking-wider transition-colors">Gilbert</a>
+          <a href="/service-areas/scottsdale" class="px-6 py-3 rounded border border-gray-300 bg-white text-brand-bg hover:border-brand-blue hover:text-brand-blue font-heading font-bold text-sm uppercase tracking-wider transition-colors">Scottsdale</a>
+          <a href="/service-areas/peoria" class="px-6 py-3 rounded border border-gray-300 bg-white text-brand-bg hover:border-brand-blue hover:text-brand-blue font-heading font-bold text-sm uppercase tracking-wider transition-colors">Peoria</a>
+          <a href="/service-areas/glendale" class="px-6 py-3 rounded border border-gray-300 bg-white text-brand-bg hover:border-brand-blue hover:text-brand-blue font-heading font-bold text-sm uppercase tracking-wider transition-colors">Glendale</a>
+        </div>
+      </div>
+    </section>
+
     <section id="quote" class="relative py-24 overflow-hidden border-t border-brand-border">
       <div class="absolute inset-0 z-0">
-        <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" alt="Large audience enjoying live concert event with professional lighting" class="w-full h-full object-cover" />
+        <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" alt="Large audience enjoying a live outdoor concert with professional stage lighting" loading="lazy" decoding="async" class="w-full h-full object-cover" />
         <div class="absolute inset-0 bg-brand-bg/95 backdrop-blur-sm"></div>
       </div>
 

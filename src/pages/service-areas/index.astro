@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RevealScript from '../../components/RevealScript.astro';
+import QuoteSection from '../../components/QuoteSection.astro';
+import StageRentalForm from '../../components/forms/StageRentalForm.astro';
+import { serviceAreas } from '../../lib/service-areas-data';
+import { getBreadcrumbSchema } from '../../lib/schemas';
+
+const breadcrumb = getBreadcrumbSchema([
+  { name: 'Home', path: '' },
+  { name: 'Service Areas', path: '/service-areas' },
+]);
+---
+
+<BaseLayout
+  title="Areas We Serve: Phoenix Valley Stage & AV Rental | AV Valley"
+  description="Mobile stage, LED wall, and event AV rentals in Phoenix, Mesa, Tempe, Chandler, Gilbert, Scottsdale, Peoria, Glendale, and nearby Arizona cities."
+  canonical="https://www.avvalley.com/service-areas"
+>
+  <main class="flex-grow pt-12">
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumb)} />
+
+    <section class="relative min-h-[45vh] flex items-center justify-center overflow-hidden">
+      <div class="absolute inset-0 z-0">
+        <img src="https://media.avvalley.com/media/avValley-stage.jpg" alt="Outdoor concert stage at night with professional lighting in the Phoenix area" fetchpriority="high" decoding="async" class="w-full h-full object-cover object-center" />
+        <div class="absolute inset-0 bg-brand-bg/85"></div>
+      </div>
+      <div class="relative z-10 max-w-7xl mx-auto px-6 text-center my-12">
+        <div class="animate-fade-in-up">
+          <p class="text-brand-blue font-heading font-bold tracking-[0.2em] text-sm md:text-base mb-4">SERVICE AREAS</p>
+          <h1 class="font-heading font-bold text-3xl md:text-4xl lg:text-5xl leading-[1.1] uppercase mb-6 text-white text-balance drop-shadow-lg">Stage & AV Rental Across the Phoenix Valley</h1>
+          <p class="text-brand-muted text-lg md:text-xl max-w-3xl mx-auto text-balance leading-relaxed">We bring the stage, screens, and sound to your location. Pick your city to see local venues, planning notes, and what we can set up.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-24 bg-brand-grey">
+      <div class="max-w-container mx-auto px-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {serviceAreas.map((area, i) => (
+            <a href={`/service-areas/${area.slug}`} class="bg-white border border-gray-300 rounded-xl p-8 hover:border-brand-blue transition-colors group reveal hover:no-underline flex flex-col" style={`transition-delay: ${(i % 4) * 100}ms;`}>
+              <i class="ph-fill ph-map-pin text-3xl text-brand-blue mb-4"></i>
+              <h2 class="font-heading font-bold text-2xl text-brand-bg mb-2 group-hover:text-brand-blue transition-colors">{area.city}, {area.stateCode}</h2>
+              <p class="text-brand-dark text-sm leading-relaxed mb-6 flex-grow">{area.about.heading}</p>
+              <span class="text-brand-blue font-heading font-bold text-sm uppercase tracking-wider">View {area.city} <i class="ph-bold ph-arrow-right align-middle"></i></span>
+            </a>
+          ))}
+        </div>
+
+        <div class="max-w-3xl mx-auto mt-16 text-center reveal">
+          <h2 class="font-heading font-bold text-2xl uppercase text-brand-bg mb-4">Don’t See Your City?</h2>
+          <p class="text-brand-dark text-lg leading-relaxed">We also serve San Tan Valley, Surprise, Avondale, Goodyear, Buckeye, Litchfield Park, and other Arizona communities. Tell us where your event is and we will confirm availability and delivery.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="quote" class="relative py-24 overflow-hidden border-y border-brand-border bg-brand-bg">
+      <QuoteSection contactHeading="Contact Information">
+        <StageRentalForm id="service-areas-quote-form" heading="Request a Quote" subheading="Tell us your city, date, and what you need." buttonLabel="REQUEST QUOTE" interest="Service areas page" />
+      </QuoteSection>
+    </section>
+  </main>
+
+  <RevealScript />
+</BaseLayout>
